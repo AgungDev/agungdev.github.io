@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   const apiBaseUrl = (env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/+$/, '')
 
   return {
-    base: mode === 'production' ? '/web-portofolio-react/' : '/',
+    base: '/',
     plugins: [react()],
     server: {
       proxy: {

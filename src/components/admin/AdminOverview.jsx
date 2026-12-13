@@ -43,6 +43,7 @@ export default function AdminOverview({ dashboard, profile, loading, onNavigate 
             <button type="button" onClick={() => onNavigate('profile')}><span>01</span><b>Perbarui profil</b><Icon name="arrow" size={16} /></button>
             <button type="button" onClick={() => onNavigate('projects')}><span>02</span><b>Kelola proyek</b><Icon name="arrow" size={16} /></button>
             <button type="button" onClick={() => onNavigate('skills')}><span>03</span><b>Atur keahlian</b><Icon name="arrow" size={16} /></button>
+            <button type="button" onClick={() => onNavigate('database')}><span>04</span><b>Ekspor / impor database</b><Icon name="arrow" size={16} /></button>
           </div>
         </section>
         <section className="admin-panel admin-profile-preview">

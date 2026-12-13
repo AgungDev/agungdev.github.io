@@ -61,6 +61,68 @@ export async function uploadAdminFiles(path, files, { apiKey, signal } = {}) {
   return payload?.data ?? payload
 }
 
+function parseFilenameFromDisposition(disposition, fallback) {
+  if (!disposition) return fallback
+  const utf8Match = disposition.match(/filename\*=UTF-8''([^;\n]+)/i)
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim())
+    } catch {
+      return utf8Match[1].trim()
+    }
+  }
+  const basicMatch = disposition.match(/filename="?([^";\n]+)"?/i)
+  return basicMatch?.[1]?.trim() || fallback
+}
+
+export async function exportAdminDatabase(format = 'json', { apiKey, signal } = {}) {
+  const normalizedFormat = format === 'sql' ? 'sql' : 'json'
+  const response = await fetch(`${adminApiUrl}/database/export?format=${normalizedFormat}`, {
+    method: 'GET',
+    signal,
+    headers: { 'X-API-Key': apiKey },
+  })
+
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    const message = payload?.error?.message || `Ekspor database gagal (HTTP ${response.status})`
+    throw new ApiError(message, response.status)
+  }
+
+  const blob = await response.blob()
+  const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
+  const fallbackName = `portfolio-db-export-${timestamp}.${normalizedFormat}`
+  const filename = parseFilenameFromDisposition(response.headers.get('Content-Disposition'), fallbackName)
+
+  return {
+    blob,
+    filename,
+    size: blob.size,
+    format: normalizedFormat,
+  }
+}
+
+export async function importAdminDatabase(file, { apiKey, format, signal } = {}) {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const query = format ? `?format=${encodeURIComponent(format)}` : ''
+  const response = await fetch(`${adminApiUrl}/database/import${query}`, {
+    method: 'POST',
+    signal,
+    headers: { 'X-API-Key': apiKey },
+    body: formData,
+  })
+
+  const payload = await response.json().catch(() => null)
+  if (!response.ok) {
+    const message = payload?.error?.message || `Impor database gagal (HTTP ${response.status})`
+    throw new ApiError(message, response.status)
+  }
+
+  return payload?.data ?? payload
+}
+
 export function resolveMediaUrl(path) {
   if (typeof path !== 'string' || !path.trim()) return ''
 

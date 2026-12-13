@@ -38,7 +38,7 @@ Editor tersedia untuk profil, proyek, keahlian, pengalaman, pendidikan, sertifik
 
 Workflow `.github/workflows/deploy.yml` menjalankan build, menyiapkan fallback untuk route SPA, dan menerbitkan folder `dist` saat ada push ke branch `master`. Di GitHub, buka **Settings → Pages** dan pilih **GitHub Actions** sebagai sumber deployment. Jika branch utama berbeda, sesuaikan nama branch pada workflow.
 
-Build produksi menggunakan base path `/web-portofolio-react/` untuk URL project GitHub Pages. Untuk memuat data portofolio, tambahkan Actions variable `VITE_API_BASE_URL` di **Settings → Secrets and variables → Actions → Variables** dengan URL publik backend Go. Backend juga perlu mengizinkan origin GitHub Pages melalui CORS.
+Build produksi menggunakan base path `/` untuk akses root GitHub Pages (`https://agungdev.github.io`, repository `AgungDev/agungdev.github.io`). Untuk memuat data portofolio, tambahkan Actions variable `VITE_API_BASE_URL` di **Settings → Secrets and variables → Actions → Variables** dengan URL publik backend Go. Backend juga perlu mengizinkan origin GitHub Pages melalui CORS.
 
 Endpoint publik yang digunakan:
 

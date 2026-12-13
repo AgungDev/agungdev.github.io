@@ -5,6 +5,7 @@ import AdminShell from './AdminShell'
 import ResourceEditor from './ResourceEditor'
 import SkillsEditor from './SkillsEditor'
 import LinkedInImport from './LinkedInImport'
+import DatabaseManager from './DatabaseManager'
 import { fetchAdminResource } from '../../services/portfolioApi'
 
 const SESSION_KEY = 'portfolio-admin-session'
@@ -115,6 +116,8 @@ export default function AdminApp() {
           ? <SkillsEditor apiKey={apiKey} onUnauthorized={handleUnauthorized} />
           : activePage === 'linkedin-import'
             ? <LinkedInImport apiKey={apiKey} onUnauthorized={handleUnauthorized} />
+            : activePage === 'database'
+              ? <DatabaseManager apiKey={apiKey} onUnauthorized={handleUnauthorized} onDatabaseImported={() => loadOverview(apiKey)} />
           : <ResourceEditor resource={activePage} apiKey={apiKey} onUnauthorized={handleUnauthorized} />}
     </AdminShell>
   )

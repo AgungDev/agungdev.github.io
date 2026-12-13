@@ -12,6 +12,7 @@ const navigation = [
   { id: 'achievements', label: 'Pencapaian', icon: 'arrow' },
   { id: 'socials', label: 'Sosial', icon: 'link' },
   { id: 'linkedin-import', label: 'Impor LinkedIn', icon: 'download' },
+  { id: 'database', label: 'Database', icon: 'database' },
 ]
 
 export default function AdminShell({ activePage, onNavigate, onLogout, children }) {
