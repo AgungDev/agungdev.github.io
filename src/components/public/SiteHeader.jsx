@@ -33,9 +33,14 @@ export default function SiteHeader() {
             <span className="nav-index">0{index + 1}</span> {label}
           </a>
         ))}
-        <a className="nav-contact" href={withBasePath('/curriculum-vitae')} onClick={closeMenu}>
-          Curriculum Vitae <Icon name="arrow" size={15} />
-        </a>
+        <div className="nav-actions">
+          <a className="nav-contact" href={withBasePath('/curriculum-vitae')} onClick={closeMenu}>
+            Curriculum Vitae <Icon name="arrow" size={15} />
+          </a>
+          <a className="nav-login" href={withBasePath('/admin')} onClick={closeMenu}>
+            <Icon name="login" size={14} /> Login
+          </a>
+        </div>
       </nav>
     </header>
   )
