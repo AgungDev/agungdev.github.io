@@ -84,12 +84,18 @@ export default function ProjectsSection({ projects }) {
   useEffect(() => {
     if (!selectedProject) return undefined
 
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     function closeOnEscape(event) {
       if (event.key === 'Escape') setSelectedProject(null)
     }
 
     document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
   }, [selectedProject])
 
   return (
@@ -117,50 +123,75 @@ export default function ProjectsSection({ projects }) {
         )}
       </div>
       <div className="section-end"><span>END OF SELECTED WORK</span><span>↘</span></div>
-      {selectedProject && (
-        <div className="project-modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setSelectedProject(null)
-        }}>
-          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-            <div className="project-modal-heading">
-              <div>
-                <span className="project-number">{`PROJECT DETAILS / ${String(visibleProjects.indexOf(selectedProject) + 1).padStart(2, '0')}`}</span>
-                <h2 id="project-modal-title">{field(selectedProject, 'title', 'Proyek tanpa judul')}</h2>
+      {selectedProject && (() => {
+        const modalTitle = field(selectedProject, 'title', 'Proyek tanpa judul')
+        const modalThumbnail = resolveMediaUrl(field(selectedProject, 'thumbnail'))
+        const modalStatus = projectStatusLabel(selectedProject)
+        const modalTags = projectTags(selectedProject)
+
+        return (
+          <div className="project-modal-backdrop" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProject(null)
+          }}>
+            <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+              <header className="project-modal-heading">
+                <div className="project-modal-inner project-modal-heading-inner">
+                  <div>
+                    <div className="project-modal-meta">
+                      <span className="project-number">{`PROJECT DETAILS / ${String(visibleProjects.indexOf(selectedProject) + 1).padStart(2, '0')}`}</span>
+                      {modalStatus && (
+                        <span className={`project-status project-status-${modalStatus.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+                          {modalStatus}
+                        </span>
+                      )}
+                    </div>
+                    <h2 id="project-modal-title">{modalTitle}</h2>
+                  </div>
+                  <button type="button" className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Tutup detail proyek">×</button>
+                </div>
+              </header>
+              <div className="project-modal-body">
+                <div className="project-modal-inner">
+                  {modalThumbnail && (
+                    <div className="project-modal-media">
+                      <img src={modalThumbnail} alt={modalTitle} />
+                    </div>
+                  )}
+                  <div className="project-modal-description project-markdown">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        a: ({ href, children, title }) => <a href={href} title={title} target="_blank" rel="noreferrer">{children}</a>,
+                      }}
+                    >
+                      {field(selectedProject, 'description', 'Belum ada deskripsi untuk proyek ini.')}
+                    </ReactMarkdown>
+                  </div>
+                  {modalTags.length > 0 && (
+                    <div className="tag-list project-modal-tags">
+                      {modalTags.map((technology) => <span key={technology}>{technology}</span>)}
+                    </div>
+                  )}
+                  <div className="project-modal-links">
+                    {field(selectedProject, 'repository') && <a className="project-modal-link" href={field(selectedProject, 'repository')} target="_blank" rel="noreferrer"><Icon name="github" size={15} /> Repository <Icon name="arrow" size={13} /></a>}
+                    {field(selectedProject, 'demo') && <a className="project-modal-link" href={field(selectedProject, 'demo')} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Buka demo <Icon name="arrow" size={13} /></a>}
+                    {field(selectedProject, 'privacyPolicyID') && (
+                      <a
+                        className="project-modal-link"
+                        href={withBasePath(`/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}/privacy-policy`)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Icon name="shield" size={15} /> Privacy Policy <Icon name="arrow" size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
-              <button type="button" className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Tutup detail proyek">×</button>
-            </div>
-            <div className="project-modal-description project-markdown">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  a: ({ href, children, title }) => <a href={href} title={title} target="_blank" rel="noreferrer">{children}</a>,
-                }}
-              >
-                {field(selectedProject, 'description', 'Belum ada deskripsi untuk proyek ini.')}
-              </ReactMarkdown>
-            </div>
-            {projectTags(selectedProject).length > 0 && (
-              <div className="tag-list project-modal-tags">
-                {projectTags(selectedProject).map((technology) => <span key={technology}>{technology}</span>)}
-              </div>
-            )}
-            <div className="project-modal-links">
-              {field(selectedProject, 'repository') && <a className="project-modal-link" href={field(selectedProject, 'repository')} target="_blank" rel="noreferrer"><Icon name="github" size={15} /> Repository <Icon name="arrow" size={13} /></a>}
-              {field(selectedProject, 'demo') && <a className="project-modal-link" href={field(selectedProject, 'demo')} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Buka demo <Icon name="arrow" size={13} /></a>}
-              {field(selectedProject, 'privacyPolicyID') && (
-                <a
-                  className="project-modal-link"
-                  href={withBasePath(`/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}/privacy-policy`)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Icon name="shield" size={15} /> Privacy Policy <Icon name="arrow" size={13} />
-                </a>
-              )}
-            </div>
-          </section>
-        </div>
-      )}
+            </section>
+          </div>
+        )
+      })()}
     </section>
   )
 }
