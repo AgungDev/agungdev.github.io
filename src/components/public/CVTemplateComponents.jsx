@@ -20,7 +20,7 @@ export function CVEntrySkills({ item }) {
 
 export function CVProfilePhoto({ model, profileImage }) {
   return field(model.settings, 'includeProfileImage', true) && profileImage
-    ? <img className="cv-avatar" src={profileImage} alt={model.name} />
+    ? <img className="cv-avatar" src={profileImage} alt={model.name} referrerPolicy="no-referrer" />
     : null
 }
 

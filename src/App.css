@@ -719,6 +719,7 @@ main {
 .project-modal-description th,
 .project-modal-description td { padding: 8px 10px; text-align: left; border: 1px solid var(--border-color); }
 .project-modal-description th { color: var(--text-primary); background: #151515; }
+.project-modal-description img { max-width: 100%; height: auto; display: block; margin: 16px 0; border: 1px solid var(--border-color); }
 
 .project-detail-button {
   display: inline-flex;
@@ -918,6 +919,7 @@ main {
 .project-policy-markdown table { width: 100%; border-collapse: collapse; }
 .project-policy-markdown th,
 .project-policy-markdown td { padding: 6px; border: 1px solid #aaa; text-align: left; }
+.project-policy-markdown img { max-width: 100%; height: auto; display: block; margin: 16px 0; }
 .project-policy-message { padding-top: 15vh; }
 
 .not-found-page {

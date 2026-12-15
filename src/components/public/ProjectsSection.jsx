@@ -38,7 +38,7 @@ function ProjectCard({ project, index, onDetails }) {
   return (
     <article className={`project-card project-card-${index % 2}`}>
       <div className="project-visual">
-        {thumbnail ? <img src={thumbnail} alt="" loading="lazy" /> : (
+        {thumbnail ? <img src={thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" /> : (
           <div className={`project-art project-art-${index % 3}`}>
             <span className="project-art-grid" />
             <span className="project-art-mark">{String(index + 1).padStart(2, '0')}</span>
@@ -154,7 +154,7 @@ export default function ProjectsSection({ projects }) {
                 <div className="project-modal-inner">
                   {modalThumbnail && (
                     <div className="project-modal-media">
-                      <img src={modalThumbnail} alt={modalTitle} />
+                      <img src={modalThumbnail} alt={modalTitle} referrerPolicy="no-referrer" />
                     </div>
                   )}
                   <div className="project-modal-description project-markdown">
@@ -162,6 +162,7 @@ export default function ProjectsSection({ projects }) {
                       remarkPlugins={[remarkGfm]}
                       components={{
                         a: ({ href, children, title }) => <a href={href} title={title} target="_blank" rel="noreferrer">{children}</a>,
+                        img: ({ src, alt, title }) => <img src={resolveMediaUrl(src)} alt={alt || ''} title={title} loading="lazy" referrerPolicy="no-referrer" />,
                       }}
                     >
                       {field(selectedProject, 'description', 'Belum ada deskripsi untuk proyek ini.')}

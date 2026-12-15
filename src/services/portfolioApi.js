@@ -123,13 +123,57 @@ export async function importAdminDatabase(file, { apiKey, format, signal } = {})
   return payload?.data ?? payload
 }
 
-export function resolveMediaUrl(path) {
-  if (typeof path !== 'string' || !path.trim()) return ''
+const GOOGLE_DRIVE_HOSTS = new Set([
+  'drive.google.com',
+  'www.drive.google.com',
+  'drive.usercontent.google.com',
+])
 
-  if (/^https?:\/\//i.test(path)) return path
-  const mediaPath = path.startsWith('/media/') || path.startsWith('/')
-    ? path
-    : `/media/${path}`
+const GOOGLE_DRIVE_FILE_ID_PATTERN = /^[a-zA-Z0-9_-]{10,}$/
+
+export function extractGoogleDriveFileId(rawUrl) {
+  if (typeof rawUrl !== 'string') return ''
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return ''
+
+  let parsed
+  try {
+    parsed = new URL(trimmed)
+  } catch {
+    return ''
+  }
+
+  if (!GOOGLE_DRIVE_HOSTS.has(parsed.hostname.toLowerCase())) return ''
+
+  const pathMatch = parsed.pathname.match(/\/(?:file\/(?:u\/\d+\/)?)?d\/([a-zA-Z0-9_-]+)/)
+  if (pathMatch?.[1] && GOOGLE_DRIVE_FILE_ID_PATTERN.test(pathMatch[1])) {
+    return pathMatch[1]
+  }
+
+  const queryId = parsed.searchParams.get('id')?.trim() || ''
+  if (queryId && GOOGLE_DRIVE_FILE_ID_PATTERN.test(queryId)) {
+    return queryId
+  }
+
+  return ''
+}
+
+export function resolveMediaUrl(path) {
+  if (typeof path !== 'string') return ''
+  const trimmed = path.trim()
+  if (!trimmed) return ''
+
+  if (/^(?:data:image\/|blob:)/i.test(trimmed)) return trimmed
+
+  const driveFileId = extractGoogleDriveFileId(trimmed)
+  if (driveFileId) {
+    return `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveFileId)}`
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  const mediaPath = trimmed.startsWith('/media/') || trimmed.startsWith('/')
+    ? trimmed
+    : `/media/${trimmed}`
   return `${apiBaseUrl}${mediaPath}`
 }
 

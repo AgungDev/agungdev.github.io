@@ -25,7 +25,7 @@ export default function HeroSection({ name, role, headline, profile, apiState })
         <div className="art-grid" />
         <div className="art-index">FIG. 01 — PROFIL</div>
         <div className="portrait-frame">
-          {avatar ? <img src={avatar} alt={name} /> : <div className="portrait-placeholder"><span>{name.slice(0, 1).toUpperCase()}</span></div>}
+          {avatar ? <img src={avatar} alt={name} referrerPolicy="no-referrer" /> : <div className="portrait-placeholder"><span>{name.slice(0, 1).toUpperCase()}</span></div>}
           <span className="frame-corner top-left" />
           <span className="frame-corner top-right" />
           <span className="frame-corner bottom-left" />

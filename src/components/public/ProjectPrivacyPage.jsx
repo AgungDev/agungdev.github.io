@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { fetchPublicResource } from '../../services/portfolioApi'
+import { fetchPublicResource, resolveMediaUrl } from '../../services/portfolioApi'
 import { field } from '../../utils/data'
 import NotFoundPage from './NotFoundPage'
 import { withBasePath } from '../../utils/routes'
@@ -111,6 +111,9 @@ export default function ProjectPrivacyPage({ slug, version }) {
                   components={{
                     a: ({ href, children, title }) => (
                       <a href={href} title={title} target="_blank" rel="noreferrer">{children}</a>
+                    ),
+                    img: ({ src, alt, title }) => (
+                      <img src={resolveMediaUrl(src)} alt={alt || ''} title={title} loading="lazy" referrerPolicy="no-referrer" />
                     ),
                   }}
                 >
