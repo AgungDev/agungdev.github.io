@@ -27,7 +27,7 @@ Struktur kode halaman publik:
 
 Buka `/admin` untuk masuk ke dashboard. Form meminta **Password**; nilainya diverifikasi terhadap backend dan hanya disimpan di `sessionStorage` tab aktif. Dashboard dan editor menggunakan endpoint `/api/v1/admin` dengan sesi tersebut, dan keluar atau menerima respons `401` akan menghapus sesi.
 
-Editor tersedia untuk profil, proyek, keahlian, pengalaman, pendidikan, sertifikat, pencapaian, dan tautan sosial. Di editor proyek, kebijakan privasi bersifat opsional dan dapat dibuat langsung dari form proyek; setiap proyek hanya memiliki satu kebijakan aktif. Setiap perubahan kebijakan berstatus `Published` disimpan otomatis sebagai bagian bernomor. Tautan proyek membuka bagian terbaru di tab baru melalui `/:slug/:bagian/privacy-policy`, sedangkan bagian sebelumnya tetap bisa dibuka dengan nomor lamanya. Kebijakan ikut terhapus saat proyek dihapus. Endpoint admin perlu aktif di backend dan mengharuskan kredensial yang sama dengan konfigurasi server.
+Editor tersedia untuk profil, proyek, keahlian, pengalaman, pendidikan, sertifikat, pencapaian, dan tautan sosial. Di editor proyek, kebijakan privasi bersifat opsional dan dapat dibuat langsung dari form proyek; setiap proyek hanya memiliki satu kebijakan aktif. Setiap perubahan kebijakan berstatus `Published` disimpan otomatis sebagai bagian bernomor. Tautan proyek membuka bagian terbaru di tab baru melalui `/privacy-policy/:slug/:bagian`, sedangkan bagian sebelumnya tetap bisa dibuka dengan nomor lamanya. Kebijakan ikut terhapus saat proyek dihapus. Endpoint admin perlu aktif di backend dan mengharuskan kredensial yang sama dengan konfigurasi server.
 
 ## Build dan lint
 

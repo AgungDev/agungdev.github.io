@@ -180,7 +180,7 @@ export default function ProjectsSection({ projects }) {
                       {field(selectedProject, 'privacyPolicyID') && (
                         <a
                           className="project-modal-link"
-                          href={withBasePath(`/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}/privacy-policy`)}
+                          href={withBasePath(`/privacy-policy/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}`)}
                           target="_blank"
                           rel="noreferrer"
                         >
