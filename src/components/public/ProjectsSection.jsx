@@ -173,20 +173,22 @@ export default function ProjectsSection({ projects }) {
                       {modalTags.map((technology) => <span key={technology}>{technology}</span>)}
                     </div>
                   )}
-                  <div className="project-modal-links">
-                    {field(selectedProject, 'repository') && <a className="project-modal-link" href={field(selectedProject, 'repository')} target="_blank" rel="noreferrer"><Icon name="github" size={15} /> Repository <Icon name="arrow" size={13} /></a>}
-                    {field(selectedProject, 'demo') && <a className="project-modal-link" href={field(selectedProject, 'demo')} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Buka demo <Icon name="arrow" size={13} /></a>}
-                    {field(selectedProject, 'privacyPolicyID') && (
-                      <a
-                        className="project-modal-link"
-                        href={withBasePath(`/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}/privacy-policy`)}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon name="shield" size={15} /> Privacy Policy <Icon name="arrow" size={13} />
-                      </a>
-                    )}
-                  </div>
+                  {(field(selectedProject, 'repository') || field(selectedProject, 'demo') || field(selectedProject, 'privacyPolicyID')) && (
+                    <div className="project-modal-links">
+                      {field(selectedProject, 'repository') && <a className="project-modal-link" href={field(selectedProject, 'repository')} target="_blank" rel="noreferrer"><Icon name="github" size={15} /> Repository <Icon name="arrow" size={13} /></a>}
+                      {field(selectedProject, 'demo') && <a className="project-modal-link" href={field(selectedProject, 'demo')} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Buka demo <Icon name="arrow" size={13} /></a>}
+                      {field(selectedProject, 'privacyPolicyID') && (
+                        <a
+                          className="project-modal-link"
+                          href={withBasePath(`/${encodeURIComponent(field(selectedProject, 'slug'))}/${Number(field(selectedProject, 'privacyPolicyVersion')) || 1}/privacy-policy`)}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon name="shield" size={15} /> Privacy Policy <Icon name="arrow" size={13} />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </section>
