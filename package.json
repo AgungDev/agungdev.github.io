@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-privacy.mjs",
+    "prerender:privacy": "node scripts/prerender-privacy.mjs --strict",
     "lint": "oxlint",
     "preview": "vite preview"
   },

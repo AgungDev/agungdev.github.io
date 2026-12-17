@@ -86,10 +86,22 @@ export default function App() {
   if (pathname === '/curriculum-vitae') return <CVPage />
   const routeSegments = pathname.split('/').filter(Boolean)
   if (routeSegments.length === 3 && routeSegments[0] === 'privacy-policy') {
-    return <ProjectPrivacyPage slug={routeSegments[1]} version={routeSegments[2]} />
+    return (
+      <ProjectPrivacyPage
+        key={`${routeSegments[1]}:${routeSegments[2]}`}
+        slug={routeSegments[1]}
+        version={routeSegments[2]}
+      />
+    )
   }
   if (routeSegments.length === 3 && routeSegments[2] === 'privacy-policy') {
-    return <ProjectPrivacyPage slug={routeSegments[0]} version={routeSegments[1]} />
+    return (
+      <ProjectPrivacyPage
+        key={`${routeSegments[0]}:${routeSegments[1]}`}
+        slug={routeSegments[0]}
+        version={routeSegments[1]}
+      />
+    )
   }
   if (routeSegments.length === 0) return <PublicPortfolio />
   return <NotFoundPage />
